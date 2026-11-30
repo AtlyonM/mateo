@@ -46,6 +46,87 @@
       padding-bottom: 60px;
     }
 
+    /* Écran compte à rebours plein écran (réservé à l'édition 2026) */
+    #countdown-2026-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0b0c10;
+      color: #f7f3eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    #countdown-2026-overlay.hidden {
+      display: none;
+    }
+
+    .countdown-box {
+      max-width: 520px;
+      width: 100%;
+      background: #13151d;
+      border: 1px solid #2a1822;
+      border-radius: 18px;
+      padding: 32px 22px;
+      box-shadow: 0 0 36px rgba(255, 42, 60, 0.2);
+    }
+
+    .countdown-kicker {
+      font-family: 'Special Elite', monospace;
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ff5e6c;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .countdown-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      color: #fffdf9;
+    }
+
+    .countdown-subtitle {
+      color: #b5b0a8;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .countdown-unit {
+      background: #0b0c10;
+      border: 1px solid #2a1822;
+      border-radius: 12px;
+      padding: 14px 6px;
+    }
+
+    .countdown-num {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #ff5e6c;
+    }
+
+    .countdown-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #9aa0b2;
+    }
+
     header {
       position: sticky;
       top: 0;
@@ -281,6 +362,35 @@
 </head>
 <body>
 
+  <!-- Écran plein écran compte à rebours uniquement pour 2026 -->
+  <div id="countdown-2026-overlay" class="hidden" aria-live="polite">
+    <div class="countdown-box">
+      <span class="countdown-kicker">4 Décembre 2026 · 21 ans</span>
+      <h2 class="countdown-title">Bientôt l’ouverture pour Mateo</h2>
+      <p class="countdown-subtitle">
+        Ce chapitre s’ouvrira le 4 décembre 2026. Une fois déverrouillé, il restera accessible à tout moment.
+      </p>
+      <div class="countdown-grid">
+        <div class="countdown-unit">
+          <span id="cd-days" class="countdown-num">00</span>
+          <span class="countdown-label">Jours</span>
+        </div>
+        <div class="countdown-unit">
+          <span id="cd-hours" class="countdown-num">00</span>
+          <span class="countdown-label">Heures</span>
+        </div>
+        <div class="countdown-unit">
+          <span id="cd-minutes" class="countdown-num">00</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-unit">
+          <span id="cd-seconds" class="countdown-num">00</span>
+          <span class="countdown-label">Secondes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <header>
     <div class="year-tabs">
       <button class="year-btn active" onclick="showYear('2026', this)">2026 · 21 ans</button>
@@ -309,12 +419,12 @@
           <p>Matéo,</p>
           <p>Cela fait un an que je t'ai écris une lettre pour ton anniversaire où je te disais que j'esperais faire celui-ci avec toi. </p>
           <p>Je suis vraiment content de pouvoir fêter tes 21 ans à tes cotés et que t'as pu déplacer la soirée prévu avec tes amies. J'espère que tu passeras la meilleure des soirées à mes cotés à défaut de la journée.</p>
-          <p>Cette année à défaut d'avoir pu préparer une lettre à te donner, j'ai voulu faire ce site pour que tu puisses le revoir à n'importe quel moment et où je rajouterai chacun de tes anniversaires.<p>
+          <p>Cette année à défaut d'avoir pu préparer une lettre à te donner, j'ai voulu faire ce site pour que tu puisses le revoir à n'importe quel moment et où je rajouterai chacun de tes anniversaires.</p>
           <p class="signature">Je t’aime de tout mon cœur et je suis le plus heureux d'être avec toi ! Hâte de te retrouver en fin d'après-midi ! ❤️</p>
         </div>
       </article>
 
-            <!-- 2. Clin d'œil Desperate Housewives -->
+      <!-- 2. Clin d'œil Desperate Housewives -->
       <article class="card">
         <div class="card-header">
           <h2 class="card-title">🍎 Les Potins de Wisteria Lane</h2>
@@ -326,14 +436,6 @@
           <li><strong>Gaby</strong> avoue que ta <strong>ton humour</strong> fait toute la différence — impossible de s’ennuyer avec toi.</li>
         </ul>
       </article>
-
-
-
-
-
-
-
-          
 
       <!-- 3. Clin d'œil Stranger Things + Indice -->
       <article class="card">
@@ -353,7 +455,7 @@
           </div>
 
           <p class="upside-clue">
-            ⚡ Même dans le Monde à l’Envers, c’est toi que je choisirais encore et toujours.
+      
           </p>
         </div>
       </article>
@@ -381,11 +483,75 @@
   </main>
 
   <script>
+    // Date de déverrouillage de la partie 2026 : 4 décembre 2026 à 00:00:00
+    const UNLOCK_2026_TIMESTAMP = new Date(2026, 11, 4, 0, 0, 0).getTime();
+    const STORAGE_KEY_2026 = "mateo_2026_unlocked_v1";
+
+    // Mets "true" si tu veux activer manuellement l'édition 2026 à tout moment
+    const FORCE_UNLOCK_2026 = false;
+
+    let currentYear = "2026";
+    let countdownInterval = null;
+
+    function is2026Unlocked() {
+      if (FORCE_UNLOCK_2026) {
+        localStorage.setItem(STORAGE_KEY_2026, "true");
+        return true;
+      }
+      if (localStorage.getItem(STORAGE_KEY_2026) === "true") {
+        return true;
+      }
+      if (Date.now() >= UNLOCK_2026_TIMESTAMP) {
+        localStorage.setItem(STORAGE_KEY_2026, "true");
+        return true;
+      }
+      return false;
+    }
+
+    function updateCountdownDisplay() {
+      const overlay = document.getElementById("countdown-2026-overlay");
+
+      if (currentYear !== "2026" || is2026Unlocked()) {
+        overlay.classList.add("hidden");
+        return false;
+      }
+
+      overlay.classList.remove("hidden");
+      const diff = Math.max(0, UNLOCK_2026_TIMESTAMP - Date.now());
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("cd-seconds").textContent = String(seconds).padStart(2, "0");
+
+      return true;
+    }
+
+    function init2026Countdown() {
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+      }
+      if (updateCountdownDisplay()) {
+        countdownInterval = setInterval(() => {
+          if (!updateCountdownDisplay()) {
+            clearInterval(countdownInterval);
+          }
+        }, 1000);
+      }
+    }
+
     function showYear(year, btn) {
+      currentYear = year;
       document.querySelectorAll('.edition').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.year-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('edition-' + year).classList.add('active');
       btn.classList.add('active');
+      init2026Countdown();
     }
 
     function toggleUpsideDown() {
@@ -396,6 +562,9 @@
       const box = document.getElementById('secret-2026');
       box.classList.toggle('visible');
     }
+
+    // J'ai aussi corrigé une balise <p> non fermée dans la lettre de 2026
+    init2026Countdown();
   </script>
 </body>
 </html>

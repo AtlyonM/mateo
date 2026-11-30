@@ -4,48 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>Pour Mateo · 21 ans</title>
+  <title>Bon anniversaire Mateo !</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;600&family=Special+Elite&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f7f3eb;
-      --card: #fffdf9;
-      --text: #231f20;
-      --muted: #6b635b;
-      --accent: #9e2a2b;
-      --gold: #c59b27;
-      --border: #e2d9c8;
-      --shadow: 0 12px 30px rgba(35, 31, 32, 0.08);
-    }
-
-    body[data-bg="lin"] {
-      --bg: #efe9de;
-      --card: #fbf8f3;
-      --text: #262220;
-      --muted: #6e675f;
-      --accent: #8f3b2e;
-      --border: #ddd3c2;
-      --shadow: 0 12px 30px rgba(38, 34, 32, 0.07);
-    }
-
-    body[data-bg="brume"] {
-      --bg: #e7ecee;
-      --card: #f8fafb;
-      --text: #1e252b;
-      --muted: #5d6a73;
-      --accent: #3d5a73;
-      --border: #cfd9df;
-      --shadow: 0 12px 30px rgba(30, 37, 43, 0.07);
-    }
-
-    body[data-bg="crepuscule"] {
       --bg: #18171c;
       --card: #222027;
       --text: #f3efe8;
       --muted: #b3aca2;
       --accent: #d46a6a;
+      --gold: #c59b27;
       --border: #35313d;
       --shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
     }
@@ -62,7 +32,6 @@
       font-family: 'Inter', sans-serif;
       line-height: 1.65;
       padding-bottom: 60px;
-      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
     /* Écran compte à rebours plein écran (réservé à l'édition 2026) */
@@ -70,8 +39,8 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: #f7f3eb;
-      color: #231f20;
+      background: #18171c;
+      color: #f3efe8;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -86,11 +55,11 @@
     .countdown-box {
       max-width: 520px;
       width: 100%;
-      background: #fffdf9;
-      border: 1px solid #e2d9c8;
+      background: #222027;
+      border: 1px solid #35313d;
       border-radius: 18px;
       padding: 32px 22px;
-      box-shadow: 0 12px 30px rgba(35, 31, 32, 0.1);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
     .countdown-kicker {
@@ -98,7 +67,7 @@
       font-size: 0.82rem;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: #9e2a2b;
+      color: #d46a6a;
       margin-bottom: 10px;
       display: block;
     }
@@ -108,11 +77,11 @@
       font-size: 2.2rem;
       line-height: 1.15;
       margin-bottom: 10px;
-      color: #231f20;
+      color: #f3efe8;
     }
 
     .countdown-subtitle {
-      color: #6b635b;
+      color: #b3aca2;
       font-size: 0.95rem;
       margin-bottom: 24px;
     }
@@ -124,8 +93,8 @@
     }
 
     .countdown-unit {
-      background: #f7f3eb;
-      border: 1px solid #e2d9c8;
+      background: #18171c;
+      border: 1px solid #35313d;
       border-radius: 12px;
       padding: 14px 6px;
     }
@@ -136,14 +105,14 @@
       font-size: 1.9rem;
       font-weight: 700;
       line-height: 1.1;
-      color: #9e2a2b;
+      color: #d46a6a;
     }
 
     .countdown-label {
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: #6b635b;
+      color: #b3aca2;
     }
 
     header {
@@ -158,7 +127,6 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      transition: background-color 0.35s ease, border-color 0.35s ease;
     }
 
     .year-tabs {
@@ -184,36 +152,6 @@
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
-    }
-
-    .bg-switcher {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .bg-label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-right: 2px;
-    }
-
-    .bg-btn {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 16px;
-      font-size: 0.76rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .bg-btn.active {
-      border-color: var(--accent);
-      box-shadow: inset 0 0 0 1px var(--accent);
-      font-weight: 600;
     }
 
     .container {
@@ -261,7 +199,6 @@
       padding: 24px;
       margin-bottom: 24px;
       box-shadow: var(--shadow);
-      transition: background-color 0.35s ease, border-color 0.35s ease;
     }
 
     .card-header {
@@ -285,7 +222,7 @@
       letter-spacing: 1px;
       padding: 4px 10px;
       border-radius: 12px;
-      background: rgba(158, 42, 43, 0.1);
+      background: rgba(212, 106, 106, 0.14);
       color: var(--accent);
       font-weight: 600;
     }
@@ -375,7 +312,7 @@
       padding: 18px;
       border-radius: 10px;
       border: 1px dashed var(--accent);
-      background: rgba(158, 42, 43, 0.06);
+      background: rgba(212, 106, 106, 0.08);
       animation: fadeIn 0.5s ease;
     }
 
@@ -405,7 +342,7 @@
     }
   </style>
 </head>
-<body data-bg="parchemin">
+<body>
 
   <!-- Écran plein écran compte à rebours uniquement pour 2026 -->
   <div id="countdown-2026-overlay" class="hidden" aria-live="polite">
@@ -441,13 +378,6 @@
       <button class="year-btn active" onclick="showYear('2026', this)">2026 · 21 ans</button>
       <button class="year-btn" onclick="showYear('2027', this)">2027 · À suivre</button>
     </div>
-    <div class="bg-switcher" aria-label="Choisir le fond">
-      <span class="bg-label">Fond :</span>
-      <button type="button" class="bg-btn active" data-bg-choice="parchemin" onclick="setBackground('parchemin', this)">Parchemin</button>
-      <button type="button" class="bg-btn" data-bg-choice="lin" onclick="setBackground('lin', this)">Lin</button>
-      <button type="button" class="bg-btn" data-bg-choice="brume" onclick="setBackground('brume', this)">Brume</button>
-      <button type="button" class="bg-btn" data-bg-choice="crepuscule" onclick="setBackground('crepuscule', this)">Crépuscule</button>
-    </div>
   </header>
 
   <main class="container">
@@ -455,9 +385,9 @@
     <!-- ÉDITION 2026 -->
     <section id="edition-2026" class="edition active">
       <div class="hero">
-        <span class="chapter-tag">4 Décembre 2026 · 1 an et demi ensemble</span>
-        <h1>Joyeux anniversaire, mon cœur</h1>
-        <p class="subtitle">« Un an et demi à tes côtés, et l’impression que chaque page de notre histoire devient plus belle. »</p>
+        <span class="chapter-tag">4 Décembre 2026 ·</span>
+        <h1>Joyeux anniversaire, mon cœur !</h1>
+        <p class="subtitle">« Une année de plus à tes côtés.»</p>
       </div>
 
       <!-- 1. Mot intime -->
@@ -555,34 +485,12 @@
     // Date de déverrouillage de la partie 2026 : 4 décembre 2026 à 00:00:00
     const UNLOCK_2026_TIMESTAMP = new Date(2026, 11, 4, 0, 0, 0).getTime();
     const STORAGE_KEY_2026 = "mateo_2026_unlocked_v1";
-    const BG_STORAGE_KEY = "mateo_site_bg_v1";
 
     // Mets "true" si tu veux activer manuellement l'édition 2026 à tout moment
     const FORCE_UNLOCK_2026 = true;
 
     let currentYear = "2026";
     let countdownInterval = null;
-
-    function setBackground(bgName, btn) {
-      const allowed = ["parchemin", "lin", "brume", "crepuscule"];
-      const chosen = allowed.includes(bgName) ? bgName : "parchemin";
-      document.body.setAttribute("data-bg", chosen);
-      localStorage.setItem(BG_STORAGE_KEY, chosen);
-
-      document.querySelectorAll(".bg-btn").forEach(b => {
-        b.classList.toggle("active", b.getAttribute("data-bg-choice") === chosen);
-      });
-      if (btn) {
-        btn.classList.add("active");
-      }
-    }
-
-    function initBackground() {
-      const savedBg = localStorage.getItem(BG_STORAGE_KEY);
-      if (savedBg) {
-        setBackground(savedBg);
-      }
-    }
 
     function is2026Unlocked() {
       if (FORCE_UNLOCK_2026) {
@@ -650,7 +558,6 @@
       box.classList.toggle('visible');
     }
 
-    initBackground();
     init2026Countdown();
   </script>
 </body>

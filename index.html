@@ -19,6 +19,36 @@
       --shadow: 0 12px 30px rgba(35, 31, 32, 0.08);
     }
 
+    body[data-bg="lin"] {
+      --bg: #efe9de;
+      --card: #fbf8f3;
+      --text: #262220;
+      --muted: #6e675f;
+      --accent: #8f3b2e;
+      --border: #ddd3c2;
+      --shadow: 0 12px 30px rgba(38, 34, 32, 0.07);
+    }
+
+    body[data-bg="brume"] {
+      --bg: #e7ecee;
+      --card: #f8fafb;
+      --text: #1e252b;
+      --muted: #5d6a73;
+      --accent: #3d5a73;
+      --border: #cfd9df;
+      --shadow: 0 12px 30px rgba(30, 37, 43, 0.07);
+    }
+
+    body[data-bg="crepuscule"] {
+      --bg: #18171c;
+      --card: #222027;
+      --text: #f3efe8;
+      --muted: #b3aca2;
+      --accent: #d46a6a;
+      --border: #35313d;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -31,6 +61,7 @@
       font-family: 'Inter', sans-serif;
       line-height: 1.65;
       padding-bottom: 60px;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
     /* Écran compte à rebours plein écran (réservé à l'édition 2026) */
@@ -120,18 +151,20 @@
       z-index: 100;
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
+      padding: 12px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
     }
 
     .year-tabs {
       display: flex;
       gap: 8px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .year-btn {
@@ -150,6 +183,36 @@
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
+    }
+
+    .bg-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .bg-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    .bg-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 16px;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .bg-btn.active {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+      font-weight: 600;
     }
 
     .container {
@@ -197,6 +260,7 @@
       padding: 24px;
       margin-bottom: 24px;
       box-shadow: var(--shadow);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
     }
 
     .card-header {
@@ -239,17 +303,17 @@
       color: var(--accent);
     }
 
-    .gossip-list {
+    .qualities-list {
       list-style: none;
     }
 
-    .gossip-list li {
-      padding: 10px 0;
+    .qualities-list li {
+      padding: 12px 0;
       border-bottom: 1px solid var(--border);
       font-size: 0.95rem;
     }
 
-    .gossip-list li:last-child {
+    .qualities-list li:last-child {
       border-bottom: none;
     }
 
@@ -340,7 +404,7 @@
     }
   </style>
 </head>
-<body>
+<body data-bg="parchemin">
 
   <!-- Écran plein écran compte à rebours uniquement pour 2026 -->
   <div id="countdown-2026-overlay" class="hidden" aria-live="polite">
@@ -376,6 +440,13 @@
       <button class="year-btn active" onclick="showYear('2026', this)">2026 · 21 ans</button>
       <button class="year-btn" onclick="showYear('2027', this)">2027 · À suivre</button>
     </div>
+    <div class="bg-switcher" aria-label="Choisir le fond">
+      <span class="bg-label">Fond :</span>
+      <button type="button" class="bg-btn active" data-bg-choice="parchemin" onclick="setBackground('parchemin', this)">Parchemin</button>
+      <button type="button" class="bg-btn" data-bg-choice="lin" onclick="setBackground('lin', this)">Lin</button>
+      <button type="button" class="bg-btn" data-bg-choice="brume" onclick="setBackground('brume', this)">Brume</button>
+      <button type="button" class="bg-btn" data-bg-choice="crepuscule" onclick="setBackground('crepuscule', this)">Crépuscule</button>
+    </div>
   </header>
 
   <main class="container">
@@ -403,16 +474,16 @@
         </div>
       </article>
 
-      <!-- 2. Clin d'œil Desperate Housewives -->
+      <!-- 2. Ce qui te rend si précieux -->
       <article class="card">
         <div class="card-header">
-          <h2 class="card-title">🍎 Les Potins de Wisteria Lane</h2>
-          <span class="badge">Exclusif</span>
+          <h2 class="card-title">✨ Ce qui te rend si précieux</h2>
+          <span class="badge">À tes 21 ans</span>
         </div>
-        <ul class="gossip-list">
-          <li><strong>Susan</strong> est complètement sous le charme de ta <strong>profondeur émotionnelle et de ta douceur</strong> — elle dit qu’avoir un cœur aussi vrai, attentif et rempli d’imagination, c’est précieux, et que tu sais rendre chaque moment unique.</li>
-          <li><strong>Bree</strong> salue ton <strong>esprit brillant et ta créativité</strong> — pour elle, ta façon de penser, d’écrire et de t’investir dans ce que tu aimes force le respect.</li>
-          <li><strong>Gaby</strong> avoue que ta <strong>ton humour</strong> fait toute la différence — impossible de s’ennuyer avec toi.</li>
+        <ul class="qualities-list">
+          <li><strong>Ta profondeur émotionnelle et ta douceur :</strong> tu as un cœur vrai, attentif et rempli d’imagination, et tu sais rendre chaque instant à deux doux et unique.</li>
+          <li><strong>Ton esprit brillant et ta créativité :</strong> ta façon de penser, d’écrire et de donner vie à ce qui te tient à cœur force l’admiration.</li>
+          <li><strong>Ton humour :</strong> tu as ce don de faire sourire et de transformer les moments simples en souvenirs légers où l’on ne s’ennuie jamais.</li>
         </ul>
       </article>
 
@@ -483,12 +554,34 @@
     // Date de déverrouillage de la partie 2026 : 4 décembre 2026 à 00:00:00
     const UNLOCK_2026_TIMESTAMP = new Date(2026, 11, 4, 0, 0, 0).getTime();
     const STORAGE_KEY_2026 = "mateo_2026_unlocked_v1";
+    const BG_STORAGE_KEY = "mateo_site_bg_v1";
 
     // Mets "true" si tu veux activer manuellement l'édition 2026 à tout moment
     const FORCE_UNLOCK_2026 = true;
 
     let currentYear = "2026";
     let countdownInterval = null;
+
+    function setBackground(bgName, btn) {
+      const allowed = ["parchemin", "lin", "brume", "crepuscule"];
+      const chosen = allowed.includes(bgName) ? bgName : "parchemin";
+      document.body.setAttribute("data-bg", chosen);
+      localStorage.setItem(BG_STORAGE_KEY, chosen);
+
+      document.querySelectorAll(".bg-btn").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-bg-choice") === chosen);
+      });
+      if (btn) {
+        btn.classList.add("active");
+      }
+    }
+
+    function initBackground() {
+      const savedBg = localStorage.getItem(BG_STORAGE_KEY);
+      if (savedBg) {
+        setBackground(savedBg);
+      }
+    }
 
     function is2026Unlocked() {
       if (FORCE_UNLOCK_2026) {
@@ -556,6 +649,7 @@
       box.classList.toggle('visible');
     }
 
+    initBackground();
     init2026Countdown();
   </script>
 </body>

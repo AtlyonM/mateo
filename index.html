@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pour Mateo · 21 ans</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;600&family=Special+Elite&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f3eb;
+      --card: #fffdf9;
+      --text: #231f20;
+      --muted: #6b635b;
+      --accent: #9e2a2b;
+      --gold: #c59b27;
+      --border: #e2d9c8;
+      --shadow: 0 12px 30px rgba(35, 31, 32, 0.08);
+    }
+
+    /* Mode Stranger Things : Le Monde à l'Envers */
+    body.upside-down {
+      --bg: #0b0c10;
+      --card: #13151d;
+      --text: #e8e6e3;
+      --muted: #9aa0b2;
+      --accent: #ff2a3c;
+      --gold: #ff5e6c;
+      --border: #2a1822;
+      --shadow: 0 0 28px rgba(255, 42, 60, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.65;
+      transition: background-color 0.5s ease, color 0.5s ease;
+      padding-bottom: 60px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .year-tabs {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .year-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .year-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .upside-btn {
+      background: #141414;
+      color: #ff2a3c;
+      border: 1px solid #ff2a3c;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-family: 'Special Elite', monospace;
+      font-size: 0.78rem;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .upside-btn:hover {
+      box-shadow: 0 0 12px rgba(255, 42, 60, 0.6);
+      transform: scale(1.03);
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 18px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 26px 16px 34px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+
+    .chapter-tag {
+      font-family: 'Special Elite', monospace;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    body.upside-down h1 {
+      text-shadow: 0 0 14px rgba(255, 42, 60, 0.75);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      transition: background-color 0.5s ease, border-color 0.5s ease;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 10px;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: rgba(158, 42, 43, 0.1);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .letter-text p {
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+
+    .signature {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      text-align: right;
+      margin-top: 16px;
+      color: var(--accent);
+    }
+
+    .gossip-list {
+      list-style: none;
+    }
+
+    .gossip-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .gossip-list li:last-child {
+      border-bottom: none;
+    }
+
+    .gift-box {
+      text-align: center;
+      padding: 16px 8px;
+    }
+
+    .reveal-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .reveal-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .secret-content {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 10px;
+      border: 1px dashed var(--accent);
+      background: rgba(158, 42, 43, 0.06);
+      animation: fadeIn 0.5s ease;
+    }
+
+    .secret-content.visible {
+      display: block;
+    }
+
+    .upside-clue {
+      display: none;
+      font-family: 'Special Elite', monospace;
+      color: #ff2a3c;
+      margin-top: 14px;
+      font-size: 0.9rem;
+    }
+
+    body.upside-down .upside-clue {
+      display: block;
+    }
+
+    .edition {
+      display: none;
+    }
+
+    .edition.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="year-tabs">
+      <button class="year-btn active" onclick="showYear('2026', this)">2026 · 21 ans</button>
+      <button class="year-btn" onclick="showYear('2027', this)">2027 · À suivre</button>
+    </div>
+    <button class="upside-btn" onclick="toggleUpsideDown()">⚡ Upside Down</button>
+  </header>
+
+  <main class="container">
+
+    <!-- ÉDITION 2026 -->
+    <section id="edition-2026" class="edition active">
+      <div class="hero">
+        <span class="chapter-tag">4 Décembre 2026 · 1 an et demi ensemble</span>
+        <h1>Joyeux anniversaire, mon cœur</h1>
+        <p class="subtitle">« Un an et demi à tes côtés, et l’impression que chaque page de notre histoire devient plus belle. »</p>
+      </div>
+
+      <!-- 1. Mot intime -->
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">✒️ Pour tes 21 ans</h2>
+          <span class="badge">Lettre de 2026</span>
+        </div>
+        <div class="letter-text">
+          <p>Matéo,</p>
+          <p>Cela fait un an que je t'ai écris une lettre pour ton anniversaire où je te disais que j'esperais faire celui-ci avec toi. </p>
+          <p>Je suis vraiment content de pouvoir fêter tes 21 ans à tes cotés et que t'as pu déplacer la soirée prévu avec tes amies. J'espère que tu passeras la meilleure des soirées à mes cotés à défaut de la journée.</p>
+          <p>Cette année à défaut d'avoir pu préparer une lettre à te donner, j'ai voulu faire ce site pour que tu puisses le revoir à n'importe quel moment et où je rajouterai chacun de tes anniversaires.<p>
+          <p class="signature">Je t’aime de tout mon cœur et je suis le plus heureux d'être avec toi ! Hâte de te retrouver en fin d'après-midi ! ❤️</p>
+        </div>
+      </article>
+
+            <!-- 2. Clin d'œil Desperate Housewives -->
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">🍎 Les Potins de Wisteria Lane</h2>
+          <span class="badge">Exclusif</span>
+        </div>
+        <ul class="gossip-list">
+          <li><strong>Susan</strong> est complètement sous le charme de ta <strong>profondeur émotionnelle et de ta douceur</strong> — elle dit qu’avoir un cœur aussi vrai, attentif et rempli d’imagination, c’est précieux, et que tu sais rendre chaque moment unique.</li>
+          <li><strong>Bree</strong> salue ton <strong>esprit brillant et ta créativité</strong> — pour elle, ta façon de penser, d’écrire et de t’investir dans ce que tu aimes force le respect.</li>
+          <li><strong>Gaby</strong> avoue que ta <strong>ton humour</strong> fait toute la différence — impossible de s’ennuyer avec toi.</li>
+        </ul>
+      </article>
+
+
+
+
+
+
+
+          
+
+      <!-- 3. Clin d'œil Stranger Things + Indice -->
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">🚲 Le Portail des 21 ans</h2>
+          <span class="badge">Indice</span>
+        </div>
+        <div class="gift-box">
+          <p>Je te laisse un indice que j'ai envie de te donner depuis un moment…</p>
+          <button class="reveal-btn" onclick="revealGift()">Découvrir l’indice</button>
+
+          <div id="secret-2026" class="secret-content">
+            <strong>🎁 Ton indice :</strong>
+            <p style="margin-top: 6px;">
+              Il t’aidera dans l’écriture de ton roman.
+            </p>
+          </div>
+
+          <p class="upside-clue">
+            ⚡ Même dans le Monde à l’Envers, c’est toi que je choisirais encore et toujours.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ÉDITION 2027 -->
+    <section id="edition-2027" class="edition">
+      <div class="hero">
+        <span class="chapter-tag">4 Décembre 2027 · 22 ans</span>
+        <h1>Chapitre 2027</h1>
+        <p class="subtitle">« La suite s’écrit un peu plus chaque jour… »</p>
+      </div>
+      <article class="card" style="text-align: center;">
+        <h2 class="card-title" style="margin-bottom: 10px;">⏳ Prochaine page</h2>
+        <p style="color: var(--muted);">
+          Rendez-vous le <strong>4 décembre 2027</strong> pour tes 22 ans, où j'espère encore pouvoir les fêter avec toi.
+        </p>
+      </article>
+    </section>
+
+    <footer>
+      4 Décembre 2026 · Fait avec tout mon amour pour Mateo
+    </footer>
+
+  </main>
+
+  <script>
+    function showYear(year, btn) {
+      document.querySelectorAll('.edition').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.year-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('edition-' + year).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function toggleUpsideDown() {
+      document.body.classList.toggle('upside-down');
+    }
+
+    function revealGift() {
+      const box = document.getElementById('secret-2026');
+      box.classList.toggle('visible');
+    }
+  </script>
+</body>
+</html>

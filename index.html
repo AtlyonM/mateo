@@ -19,18 +19,6 @@
       --shadow: 0 12px 30px rgba(35, 31, 32, 0.08);
     }
 
-    /* Mode Stranger Things : Le Monde à l'Envers */
-    body.upside-down {
-      --bg: #0b0c10;
-      --card: #13151d;
-      --text: #e8e6e3;
-      --muted: #9aa0b2;
-      --accent: #ff2a3c;
-      --gold: #ff5e6c;
-      --border: #2a1822;
-      --shadow: 0 0 28px rgba(255, 42, 60, 0.25);
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -42,7 +30,6 @@
       color: var(--text);
       font-family: 'Inter', sans-serif;
       line-height: 1.65;
-      transition: background-color 0.5s ease, color 0.5s ease;
       padding-bottom: 60px;
     }
 
@@ -51,8 +38,8 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: #0b0c10;
-      color: #f7f3eb;
+      background: #f7f3eb;
+      color: #231f20;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -67,11 +54,11 @@
     .countdown-box {
       max-width: 520px;
       width: 100%;
-      background: #13151d;
-      border: 1px solid #2a1822;
+      background: #fffdf9;
+      border: 1px solid #e2d9c8;
       border-radius: 18px;
       padding: 32px 22px;
-      box-shadow: 0 0 36px rgba(255, 42, 60, 0.2);
+      box-shadow: 0 12px 30px rgba(35, 31, 32, 0.1);
     }
 
     .countdown-kicker {
@@ -79,7 +66,7 @@
       font-size: 0.82rem;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: #ff5e6c;
+      color: #9e2a2b;
       margin-bottom: 10px;
       display: block;
     }
@@ -89,11 +76,11 @@
       font-size: 2.2rem;
       line-height: 1.15;
       margin-bottom: 10px;
-      color: #fffdf9;
+      color: #231f20;
     }
 
     .countdown-subtitle {
-      color: #b5b0a8;
+      color: #6b635b;
       font-size: 0.95rem;
       margin-bottom: 24px;
     }
@@ -105,8 +92,8 @@
     }
 
     .countdown-unit {
-      background: #0b0c10;
-      border: 1px solid #2a1822;
+      background: #f7f3eb;
+      border: 1px solid #e2d9c8;
       border-radius: 12px;
       padding: 14px 6px;
     }
@@ -117,14 +104,14 @@
       font-size: 1.9rem;
       font-weight: 700;
       line-height: 1.1;
-      color: #ff5e6c;
+      color: #9e2a2b;
     }
 
     .countdown-label {
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: #9aa0b2;
+      color: #6b635b;
     }
 
     header {
@@ -165,24 +152,6 @@
       border-color: var(--accent);
     }
 
-    .upside-btn {
-      background: #141414;
-      color: #ff2a3c;
-      border: 1px solid #ff2a3c;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-family: 'Special Elite', monospace;
-      font-size: 0.78rem;
-      cursor: pointer;
-      letter-spacing: 0.5px;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .upside-btn:hover {
-      box-shadow: 0 0 12px rgba(255, 42, 60, 0.6);
-      transform: scale(1.03);
-    }
-
     .container {
       max-width: 720px;
       margin: 0 auto;
@@ -214,10 +183,6 @@
       margin-bottom: 10px;
     }
 
-    body.upside-down h1 {
-      text-shadow: 0 0 14px rgba(255, 42, 60, 0.75);
-    }
-
     .subtitle {
       color: var(--muted);
       font-style: italic;
@@ -232,7 +197,6 @@
       padding: 24px;
       margin-bottom: 24px;
       box-shadow: var(--shadow);
-      transition: background-color 0.5s ease, border-color 0.5s ease;
     }
 
     .card-header {
@@ -289,6 +253,34 @@
       border-bottom: none;
     }
 
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .photo-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .photo-item img {
+      display: block;
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
     .gift-box {
       text-align: center;
       padding: 16px 8px;
@@ -323,18 +315,6 @@
     }
 
     .secret-content.visible {
-      display: block;
-    }
-
-    .upside-clue {
-      display: none;
-      font-family: 'Special Elite', monospace;
-      color: #ff2a3c;
-      margin-top: 14px;
-      font-size: 0.9rem;
-    }
-
-    body.upside-down .upside-clue {
       display: block;
     }
 
@@ -396,7 +376,6 @@
       <button class="year-btn active" onclick="showYear('2026', this)">2026 · 21 ans</button>
       <button class="year-btn" onclick="showYear('2027', this)">2027 · À suivre</button>
     </div>
-    <button class="upside-btn" onclick="toggleUpsideDown()">⚡ Upside Down</button>
   </header>
 
   <main class="container">
@@ -437,10 +416,32 @@
         </ul>
       </article>
 
-      <!-- 3. Clin d'œil Stranger Things + Indice -->
+      <!-- 3. Souvenirs en photos -->
       <article class="card">
         <div class="card-header">
-          <h2 class="card-title">🚲 Le Portail des 21 ans</h2>
+          <h2 class="card-title">📷 Nos moments en images</h2>
+          <span class="badge">Souvenirs</span>
+        </div>
+        <div class="photo-grid">
+          <figure class="photo-item">
+            <img src="photo1.jpg" alt="Premier souvenir ensemble" />
+            <figcaption class="photo-caption">Là où tout a commencé</figcaption>
+          </figure>
+          <figure class="photo-item">
+            <img src="photo2.jpg" alt="Balade et rires ensemble" />
+            <figcaption class="photo-caption">Nos instants à deux</figcaption>
+          </figure>
+          <figure class="photo-item">
+            <img src="photo3.jpg" alt="Nouveau chapitre pour ses 21 ans" />
+            <figcaption class="photo-caption">Cap sur tes 21 ans</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 4. Indice -->
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">✨ Un petit indice</h2>
           <span class="badge">Indice</span>
         </div>
         <div class="gift-box">
@@ -453,10 +454,6 @@
               Il t’aidera dans l’écriture de ton roman.
             </p>
           </div>
-
-          <p class="upside-clue">
-      
-          </p>
         </div>
       </article>
     </section>
@@ -488,7 +485,7 @@
     const STORAGE_KEY_2026 = "mateo_2026_unlocked_v1";
 
     // Mets "true" si tu veux activer manuellement l'édition 2026 à tout moment
-    const FORCE_UNLOCK_2026 = false;
+    const FORCE_UNLOCK_2026 = true;
 
     let currentYear = "2026";
     let countdownInterval = null;
@@ -554,16 +551,11 @@
       init2026Countdown();
     }
 
-    function toggleUpsideDown() {
-      document.body.classList.toggle('upside-down');
-    }
-
     function revealGift() {
       const box = document.getElementById('secret-2026');
       box.classList.toggle('visible');
     }
 
-    // J'ai aussi corrigé une balise <p> non fermée dans la lettre de 2026
     init2026Countdown();
   </script>
 </body>

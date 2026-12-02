@@ -257,8 +257,8 @@
 
     .photo-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px;
+      grid-template-columns: 1fr;
+      gap: 18px;
       margin-top: 6px;
     }
 
@@ -272,13 +272,15 @@
     .photo-item img {
       display: block;
       width: 100%;
-      height: 190px;
-      object-fit: cover;
+      height: auto;
+      max-height: 440px;
+      object-fit: contain;
+      background: #121116;
     }
 
     .photo-caption {
       padding: 10px 12px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: var(--muted);
       text-align: center;
     }
@@ -412,32 +414,29 @@
           <span class="badge">Tu es</span>
         </div>
         <ul class="qualities-list">
-                  <ul class="qualities-list">
           <li><strong>Ta sensibilité et ta douceur :</strong> j'adore ton côté attentionné et vrai.</li>
           <li><strong>Ta créativité :</strong> t'as plein d'idées, et j'adore quand tu m'écris des poèmes.</li>
           <li><strong>Ton humour :</strong> tu arrives toujours à me faire rire et à éclairer mes journées.</li>
         </ul>
-
-
       </article>
 
       <!-- 3. Souvenirs en photos -->
       <article class="card">
         <div class="card-header">
-          <h2 class="card-title">📷 </h2>
+          <h2 class="card-title">📷</h2>
           <span class="badge">Souvenirs</span>
         </div>
         <div class="photo-grid">
           <figure class="photo-item">
-            <img src="IMG_7178.jpeg" alt="" />
+            <img src="IMG_7178.jpeg" alt="Notre premier voyage ensemble" />
             <figcaption class="photo-caption">Notre premier voyage ensemble</figcaption>
           </figure>
           <figure class="photo-item">
-            <img src="IMG_6327.jpeg" alt="" />
-            <figcaption class="photo-caption">Mes photos préférés</figcaption>
+            <img src="IMG_6327.jpeg" alt="Mes photos préférées" />
+            <figcaption class="photo-caption">Mes photos préférées</figcaption>
           </figure>
           <figure class="photo-item">
-            <img src="IMG_7177.jpeg" alt="" />
+            <img src="IMG_7177.jpeg" alt="Toi petit" />
             <figcaption class="photo-caption">Toi petit</figcaption>
           </figure>
         </div>
